@@ -1,0 +1,60 @@
+<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>輔導同行｜校園輔導諮商實務資訊平台</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1140px,92%);background:#faf9f4;color:#203f40;font:17px/1.7 "Microsoft JhengHei",sans-serif}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;padding:22px 0}strong{font: bold 28px 標楷體;letter-spacing:3px}button,input,textarea,a{font:inherit;color:inherit;border:0;border-radius:12px;padding:9px 15px;background:white}button,a{cursor:pointer}button:hover,a:hover,.on{background:#20594e;color:white}nav button{background:transparent}section{background:linear-gradient(115deg,#deeee5,#d8e6ef);border-radius:24px;padding:32px 5%;position:relative;overflow:hidden}svg{position:absolute;right:0;bottom:0;width:38%}section div{position:relative}h1{font:bold clamp(28px,4vw,42px) 標楷體;margin:12px 0 22px}input{width:min(570px,100%);padding:15px}small{font-size:16px;color:#52696b}.hot{color:#9c352d;background:#fbe4dc}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(325px,100%),1fr));gap:16px}article{background:white;border:1px solid #dce5de;padding:22px;border-radius:18px;display:flex;flex-direction:column}article .row{margin-top:auto}article button,a{background:#eaf2ef}h3{margin:12px 0 0}p{white-space:pre-line}footer{margin:32px 0}textarea{width:100%;border:1px solid #93aba3}#filters{margin-top:16px}#alert{border-left:4px solid #be5648;padding-left:12px} @media(max-width:760px){svg{display:none}nav{gap:2px}button{padding:8px 10px}section{padding:20px}}
+details{border-top:1px solid #cee0d9;padding:14px 0 22px;font-size:16px;color:#415d59}summary{cursor:pointer;font-weight:bold}details a{display:inline-block}.insight{background:#edf5ef;border-radius:12px;padding:14px}article small{overflow-wrap:anywhere}</style>
+<header><strong>⚘ 輔導同行</strong><nav id=n></nav></header>
+<section><svg viewBox="0 0 400 260" aria-hidden=true><circle cx="268" cy="77" r="47" fill="#fff2cf"/><path fill="#91b6b4" d="M0 260Q165 28 400 179V260"/><path fill="#518e80" d="M0 260Q266 175 400 86V260"/><path fill="#275e57" d="M100 260Q250 170 400 195V260"/><path fill="#fff4d7" d="M135 260Q315 190 240 165Q305 180 203 260"/><path stroke="#35645d" stroke-width="3" fill="none" d="M119 70q12 -4 20 6q6 -12 18 -11M165 44q10 -3 15 5q4 -9 13 -9"/></svg>
+<div><small>校園輔導諮商實務資訊平台　/　臺灣</small><h1 id=title></h1><input type=search id=q aria-label="搜尋" placeholder="搜尋自傷、通報、霸凌、督導…"><div class=row id=filters></div></div></section>
+<small>學習參考用 · AI 整理，尚待專業審核。請核對現行法規與校內流程，勿輸入個案資料。</small><p id=alert hidden>若有立即危險，優先啟動校內緊急應變並聯繫緊急救援，同步通知督導。請勿等候網站查詢結果。</p>
+<h2 id=count></h2><main id=m></main><footer><small>公開試用版　·　AI 整理，尚待專業審核。法規及政策僅列收錄版本，請核對官方現行全文及校內流程。請勿輸入個案資料。</small></footer>
+<script>
+const laws = [
+  ["學生輔導法施行細則","2025-06-17","共用","輔導紀錄","第 8 條｜學校應指定適當場所及人員保管學生輔導資料，自學生畢業或離校後保存十年。逾期資料應定期銷毀，原則上每年辦理一次。","https://edu.law.moe.gov.tw/LawContent.aspx?id=GL001488"],
+  ["學生輔導法","2024-12-18","共用","三級輔導","第 6 條｜依學生身心狀況與需求提供三級輔導。發展性輔導面向全校，介入性輔導強調及早辨識與個別化支持，處遇性輔導可整合心理治療、社工及醫療等資源。","https://edu.law.moe.gov.tw/LawContent.aspx?id=GL001380"],
+  ["校園霸凌防制準則","2024-04-17","共用","霸凌通報","第 17 條｜校長及教職員工知悉疑似霸凌時，應立即通知校內權責人員，由其通報學校所屬主管機關。通報最遲不得超過 24 小時，並應視情節另依法向地方社政主管機關通報。","https://edu.law.moe.gov.tw/LawContent.aspx?id=GL000683"],
+  ["校園性別事件防治準則","2024-03-06","共用","實習與性平","第 7 條｜校外實習生遭性騷擾，須查閱性別平等工作法第 2 條第 5 項。若一方為實習指導人員，亦適用性別平等教育法。學校知悉實習生為校園性別事件被害人時，應立即採取有效糾正與補救措施。","https://edu.law.moe.gov.tw/LawContent.aspx?id=FL034837"],
+  ["校園安全及災害事件通報作業要點","2023-11-30","共用","校安通報","第 6 點｜自知悉起，依法規通報事件最遲 24 小時內、一般校安事件最遲 72 小時內上校安通報網通報，法規另定時限者從其規定。凡屬緊急事件，應立即應變並即時通報主管教育行政機關，最遲不得超過 2 小時。","https://edu.law.moe.gov.tw/LawContent.aspx?id=FL028684"]
+];
+
+const pdf="https://ws.moe.edu.tw/Download.ashx?icon=..pdf&n=5qCh5ZyS5a2455Sf6Ieq5oiR5YK35a6z5LiJ57Sa6aCQ6Ziy5bel5L2c6KiI55WrRi5wZGY%3D&u=LzAwMS9VcGxvYWQvMTAvcmVsZmlsZS84NzU1Lzg0NTQ5LzFjMmRjYzlmLTU0MTAtNGEyMy1hZmUwLTZiNmI4ZmI1M2UyYi5wZGY%3D"
+laws.push(['校園學生自我傷害三級預防工作計畫','2022-06-02','共用','教育部計畫','初級｜全校心理健康促進與求助管道。\n二級｜早期辨識高關懷學生，及時評估與介入。\n三級｜危機處理、安心輔導及後續追蹤。\n計畫稱三級為危機輔導，查學生輔導法時請另看處遇性輔導。',pdf])
+const cards=[
+['學生提到自傷，先找誰？','','共用','危機處理','安全確認 → 聯絡校內危機窗口與督導 → 由團隊評估風險並核對各項通報 → 指定追蹤人員。自傷與自殺意圖需分別釐清，請勿單靠網站判定高風險。',pdf],
+['高關懷學生的家庭支持','','國小','高關懷','與督導、導師和輔導室盤點近期變化與可求助的大人。若涉及家庭安全，併同檢視兒少保護與脆弱家庭服務需求。',pdf],
+['從導師轉介到諮商中心','','大專','高關懷','先核對諮商中心及夜間校安聯絡方式。與督導確認語言、文化與求助障礙，安排轉介後的追蹤窗口。',pdf],
+['實習前的危機演練','','共用','實習心理師','找出校內自傷危機流程，與督導演練三個問題。\n誰接手高風險評估？夜間如何聯繫？誰確認通報與後續關懷？',pdf],
+['事件後，哪些人需要支持？','','共用','危機處理','和校內團隊確認受影響的班級、社團與同儕，安排安心輔導。檢視其他高關懷學生是否需要主動聯繫。',pdf],laws.at(-1),...laws.slice(0,-1)]
+
+const $=id=>document.getElementById(id),pages=['首頁','危機處理','法規資料庫','最新政策法規','學習空間','資源下載','近期新聞'],schools=['全部學制','國小','大專']
+let school=0,page=0,fav=new Set()
+const news=[["高風險學生轉介專法仍在討論","2026-12-28","國小","政策討論","立法院教育及文化委員會審查《國民轉介教育條例》草案。教育部長表示將聽取各界對中介學校的意見。","https://www.cna.com.tw/news/aipl/202612280045.aspx","草案討論不能當作強制轉介的法源。和督導確認校內現行轉介依據及學生參與方式。","中央社（2026年12月28日）。立專法強制轉介高風險學生？鄭英耀：願集思廣益。"],["國中小自傷防治教材將按年齡規劃","2026-12-23","國小","三級預防","立委關注國中小自殺、自傷通報增加與人力問題。教育部表示將與衛福部回溯分析個案，規劃分齡教材並強化三級輔導。","https://www.cna.com.tw/news/ahel/202612230108.aspx","通報件數與實際發生率要分開解讀。備課時可比較低、高年級如何表達困擾與求助。","陳至中（2026年12月23日）。國中小自殺自傷通報增加　教育部研擬分齡防治教材。中央社。"],["逢甲大學串接初談到結案的工作流程","2026-12-24","大專","校方供稿","逢甲大學心理師留妘蓁與資訊單位合作，整合預約、初談評估、晤談紀錄與結案流程，獲教育部生命教育績優人員表揚。","https://www.cna.com.tw/postwrite/chi/454044","實習前可以先畫一張流程圖，標出每一步由誰接手、哪些紀錄需要督導確認。","逢甲大學（2026年12月24日）。陪學生理解情緒！逢甲心理師留妘蓁獲教育部生命教育績優人員。中央社訊息平台。"],["東吳大學導師研習討論如何回應自傷","2026-12-09","大專","校方供稿・活動日","東吳法學院與健康暨諮商中心透過臨床案例，討論孤獨感、適應困難及求助訊號。講者提醒導師先理解學生的困擾，避免責備，並協助連結專業資源。","https://www.cna.com.tw/postwrite/chi/453158","與督導演練導師轉介時，如何向學生解釋諮商中心能提供的協助。","東吳大學（2026年12月，活動日為12月9日）。東吳法學院導師輔導知能研習 助教師認識大學生常見精神疾病及輔導技巧。中央社訊息平台。"]].sort((a,b)=>b[1].localeCompare(a[1]))
+cards.push(...news)
+function cite(c){
+ if(news.includes(c))return '<div class="insight"><b>實習思考</b><br>'+c[6]+'</div><p><small>'+c[7]+'</small></p><p><a href="'+c[5]+'">同頁查看原文 ↗</a></p>'
+ const [name,date,,,body,url]=laws.find(x=>x[5]===c[5])
+ const loc=url===pdf?'附件「三級預防相關工作內容表」':body.split('｜')[0]
+ return '<details open><summary>資料來源與重點</summary><p>教育部（'+date.split('-')[0]+'）。《'+name+'》，'+loc+'（'+date+' 修正）。</p>'+(c[1]?'':'<p>計畫摘要｜'+body+'</p>')+'<a href="'+url+'">教育部原文（同頁開啟）</a></details>'
+}
+function draw(){
+$('title').textContent=page?pages[page]:'今天想查什麼？'
+$('n').innerHTML=pages.map((v,i)=>'<button class="'+(page===i?'on':i===1?'hot':'')+'" onclick="go('+i+')">'+v+'</button>').join('')
+$('filters').innerHTML=schools.map((v,i)=>'<button class="'+(school===i?'on':'')+'" onclick="school='+i+';draw()">'+v+'</button>').join('')
+let term=$('q').value.trim()
+$('alert').hidden=page!==1&&!/自傷|自殺|危機|高風險/.test(term)
+let rows=[cards,cards.filter(c=>/危機|高關懷|通報/.test(c[3])),laws,[...laws].sort((a,b)=>b[1].localeCompare(a[1])),cards.filter(c=>fav.has(c)),[laws.at(-1)],news][page].filter(c=>(!school||c[2]=='共用'||c[2]==schools[school])&&c.slice(0,5).join('').includes(term))
+$('count').textContent=(['實務主題與法規','危機與通報','法規與政策計畫','依修正日期排列・手動收錄','本次收藏','官方 PDF 與練習表','2026 年 12 月選讀・手動更新至 12/29'][page])+'　'+rows.length+' 筆'
+$('m').innerHTML=rows.map(c=>'<article><small>'+c[2]+' ｜ '+c[3]+(c[1]?' · '+c[1]:' · 學習提示')+'</small><h3>'+c[0]+'</h3><p>'+(c[1]?'摘要｜':'實務整理｜')+c[4]+'</p>'+cite(c)+'<div class=row><button onclick="star('+cards.indexOf(c)+')">'+(fav.has(c)?'★ 已收藏':'☆ 收藏')+'</button></div></article>').join('')||'<p>目前沒有符合的資料。請試試較短的關鍵字或切換學制。</p>'
+$('notes').hidden=page!==4;$('download').hidden=page!==5
+}
+function star(i){let c=cards[i];if(fav.has(c))fav.delete(c);else fav.add(c);draw()}
+function route(){page=Number(location.hash.slice(1)||0)||0;if(!pages[page])page=0;$('q').value='';draw()}
+function go(i){history.pushState(null,'','#'+i);route()}
+onhashchange=route
+$('q').oninput=()=>{if(page===6){draw();return}page=0;history.replaceState(null,'','#0');draw()}
+</script>
+<div id=notes hidden><h2>學習筆記</h2>筆記與收藏僅保留至重新整理或關閉頁面。請勿輸入個案資訊。<textarea rows=6 aria-label="學習筆記"></textarea><button onclick="save(this.previousElementSibling.value,'學習筆記')">下載筆記</button></div>
+<p id=download hidden><button onclick="save('實習前危機演練（非官方表單）\n□ 校內危機窗口與夜間電話＿＿\n□ 督導與代理人＿＿\n□ 校內通報分工與時限依據＿＿\n□ 轉介及後續關懷窗口＿＿','實習檢核表')">下載實習檢核表 TXT</button></p>
+<script>function save(t,name){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t]));a.download=name+'.txt';a.click()}route()</script></html>
+
+
+
