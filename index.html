@@ -90,7 +90,7 @@ $('q').oninput=()=>{if(page===6){draw();return}page=0;history.replaceState(null,
 html:has(#reader[open]){overflow:hidden}
 @media(max-width:760px){#reader{inset:auto 0 0;width:100%;height:78dvh;border-radius:18px 18px 0 0}#reader footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}}
 </style>
-<dialog id="reader" aria-labelledby="label"><header><b id="label"></b><button autofocus onclick="hideReader()">收回 ×</button></header><small id="notice"></small><div id="content"></div><footer><a id="original">前往原網站</a><button onclick="hideReader()">收回</button></footer></dialog>
+<dialog id="reader" aria-labelledby="label"><header><b id="label"></b><button autofocus onclick="hideReader()">收回 ×</button></header><small id="notice"></small><div id="content"></div><footer><a id="original" target="_blank" rel="noopener noreferrer">↗ 另開原始網站</a><button onclick="hideReader()">收回</button></footer></dialog>
 <script>
 const manual='https://ws.moe.edu.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTAvcmVsZmlsZS85MzExLzg5NzkzL2UyOTVkNTc4LTk3OTEtNGQ1MC05Y2Q0LWU2NmI1ZDA0Y2E1Yi5wZGY%3d&n=5qCh5ZyS5a2455Sf6Ieq5oiR5YK35a6z6Ziy5rK75omL5YaKLe%2b8iOWjk%2be4rjHvvIkucGRm&icon=..pdf',reader=$('reader')
 let trigger
@@ -105,7 +105,7 @@ document.addEventListener('click',e=>{
  const embed=book||u===pdf||['counseling.tcu.edu.tw','hesp.tcu.edu.tw'].includes(a.hostname)
  $('label').textContent=book?'校園學生自我傷害防治手冊':entry?.[0]||a.textContent
  $('original').href=u
- $('notice').textContent=embed?'原文預覽 · 若裝置未顯示內容，可選下方「前往原網站」。':'來源網站限制嵌入，以下為站內整理。前往原網站會離開本頁。'
+ $('notice').textContent=embed?'原文預覽 · 若裝置未顯示內容，可選下方「↗ 另開原始網站」。':'來源網站限制嵌入，以下為站內整理。另開原始網站後，關閉新分頁即可回來。'
  const box=document.createElement(embed?'iframe':'div')
  if(embed){
  box.title=$('label').textContent;box.referrerPolicy='no-referrer'
@@ -117,6 +117,7 @@ document.addEventListener('click',e=>{
  reader.querySelector('iframe,div').replaceWith(box);reader.showModal()
 })
 </script></html>
+
 
 
 
