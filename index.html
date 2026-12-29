@@ -116,7 +116,22 @@ document.addEventListener('click',e=>{
  }
  reader.querySelector('iframe,div').replaceWith(box);reader.showModal()
 })
-</script></html>
+</script><style id="pointer-feedback">
+:is(button,a,summary,input,textarea){transition:box-shadow .12s,background-color .12s,color .12s;outline-offset:2px}
+summary{border-radius:6px}
+button.on{box-shadow:inset 0 -4px #eab767}
+@media (hover:hover){
+:is(button,a,summary,input,textarea):hover{outline:3px solid #b75b09!important;box-shadow:0 3px 9px #123b3533;cursor:pointer}
+:is(input,textarea):hover{cursor:text}
+:is(button,a,summary):hover{background:#ffebbf!important;color:#263e38!important}
+#quick button:first-child:hover,a[href^="tel"]:hover{background:#791d16!important;color:white!important}
+button.on:hover{background:#15473e!important;color:white!important;box-shadow:inset 0 -4px #eab767}
+}
+:is(button,a,summary,input,textarea):focus-visible{outline:3px solid #1667ab;outline-offset:3px}
+:is(button,a,summary):active{outline:3px solid #b75b09}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></html>
+
 
 
 
