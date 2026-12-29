@@ -130,7 +130,15 @@ button.on:hover{background:#15473e!important;color:white!important;box-shadow:in
 :is(button,a,summary,input,textarea):focus-visible{outline:3px solid #1667ab;outline-offset:3px}
 :is(button,a,summary):active{outline:3px solid #b75b09}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><style id="card-feedback">
+article{transition:background-color .14s,border-color .14s,box-shadow .14s}
+article:focus-within{border-color:#34786b;box-shadow:0 0 0 2px #34786b}
+@media(hover:hover){
+article:hover{background:#f1faf5;border-color:#247260;box-shadow:0 0 0 2px #247260,0 7px 18px #184a3921}
+article:hover h3{color:#115948}
+}
 </style></html>
+
 
 
 
