@@ -8,7 +8,7 @@ details{border-top:1px solid #cee0d9;padding:14px 0 22px;font-size:16px;color:#4
 <style>#quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}#quick button{background:#20594e;color:white;font-weight:bold;padding:14px 5px}#quick button:first-child,#guide a[href^=tel]{background:#a53329;color:white}#quick button[aria-expanded=true]{outline:3px solid #df9b42}#guide{background:white;padding:18px;border-radius:16px;margin:0 0 16px}#guide a{display:inline-block;text-decoration:underline;padding:5px}#guide li{margin-bottom:12px}#months{margin-top:12px}article{min-width:0} @media(max-width:760px){#quick{grid-template-columns:1fr}#quick button{padding:9px}header{padding:10px 0}#guide ol{padding-left:22px}}.clip{margin:16px 0;padding:14px;background:#f3f5fa;border-radius:12px}.clip p,.insight p{margin:5px 0 14px}.clip a{display:inline-block}article{overflow-wrap:anywhere}</style><section><svg viewBox="0 0 400 260" aria-hidden=true><circle cx="268" cy="77" r="47" fill="#fff2cf"/><path fill="#91b6b4" d="M0 260Q165 28 400 179V260"/><path fill="#518e80" d="M0 260Q266 175 400 86V260"/><path fill="#275e57" d="M100 260Q250 170 400 195V260"/><path fill="#fff4d7" d="M135 260Q315 190 240 165Q305 180 203 260"/><path stroke="#35645d" stroke-width="3" fill="none" d="M119 70q12 -4 20 6q6 -12 18 -11M165 44q10 -3 15 5q4 -9 13 -9"/></svg>
 <div><small>校園輔導諮商實務資訊平台　/　臺灣</small><h1 id=title></h1><input type=search id=q aria-label="搜尋" placeholder="搜尋自傷、通報、霸凌、督導…"><div class=row id=filters></div><div id=months hidden></div></div></section>
 <small>AI 整理，待專業審核。新聞摘要依來源轉述，案例限於已報導內容。提問與建議僅供討論。請核對現行法規與校內流程，勿輸入個案資料。</small><p id=alert hidden>若有立即危險，優先啟動校內緊急應變並聯繫緊急救援，同步通知督導。請勿等候網站查詢結果。</p>
-<h2 id=count></h2><main id=m></main><footer><small>公開試用版　·　AI 整理，尚待專業審核。法規及政策僅列收錄版本，請核對官方現行全文及校內流程。請勿輸入個案資料。</small></footer>
+<h2 id=count></h2><p id="discussion" hidden style="margin:-8px 0 16px"><small>新聞中的「倫理思考」與「可能衍生的問題」僅供討論，不代表這些情況已經發生。</small></p><main id=m></main><footer><small>公開試用版　·　AI 整理，尚待專業審核。法規及政策僅列收錄版本，請核對官方現行全文及校內流程。請勿輸入個案資料。</small></footer>
 <script>
 const laws = [
   ["學生輔導法施行細則","2025-06-17","共用","輔導紀錄","第 8 條｜學校應指定適當場所及人員保管學生輔導資料，自學生畢業或離校後保存十年。逾期資料應定期銷毀，原則上每年辦理一次。","https://edu.law.moe.gov.tw/LawContent.aspx?id=GL001488"],
@@ -54,7 +54,7 @@ for(const item of news){
 function cite(c){
  if(news.includes(c)){
  const [ethics,question,note,excerpt]=c[6]
- return '<div class="insight"><b>倫理思考</b><p>'+ethics+'</p><b>可能衍生的問題</b><p>'+question+'</p><small>以上為討論建議，不代表事件中已發生這些情況。</small></div><div class="clip"><b>可摘錄重點（轉述）</b><p>'+note+'</p><b>原文短摘</b>「'+excerpt+'」<p><small>'+c[7]+'</small></p><a href="'+c[5]+'">閱讀來源</a></div>'
+ return '<div class="insight"><b>倫理思考</b><p>'+ethics+'</p><b>可能衍生的問題</b><p>'+question+'</p></div><div class="clip"><b>可摘錄重點（轉述）</b><p>'+note+'</p><b>原文短摘</b>「'+excerpt+'」<p><small>'+c[7]+'</small></p><a href="'+c[5]+'">閱讀來源</a></div>'
  } const [name,date,,,body,url]=laws.find(x=>x[5]===c[5])
  const loc=url===pdf?'附件「三級預防相關工作內容表」':body.split('｜')[0]
  return '<details open><summary>資料來源與重點</summary><p>教育部（'+date.split('-')[0]+'）。《'+name+'》，'+loc+'（'+date+' 修正）。</p>'+(c[1]?'':'<p>計畫摘要｜'+body+'</p>')+'<a href="'+url+'">查看法規來源</a></details>'
@@ -69,7 +69,7 @@ $('months').hidden=page!==6
 $('months').innerHTML=[0,12,11,10,9].map(v=>'<button class="'+(month===v?'on':'')+'" onclick="month='+v+';draw()">'+(v?v+' 月':'全部月份')+'</button>').join(' ')
 let rows=[cards,cards.filter(c=>/危機|高關懷|通報/.test(c[3])),laws,[...laws].sort((a,b)=>b[1].localeCompare(a[1])),cards.filter(c=>fav.has(c)),[laws.at(-1)],news][page].filter(c=>(page!==6||!month||Number(c[1].slice(5,7))===month)&&(!school||c[2]=='共用'||c[2]==schools[school])&&c.slice(0,5).concat(news.includes(c)?c[6]:[]).join('').includes(term))
 $('count').textContent=(['實務主題與法規','危機與通報','法規與政策計畫','依修正日期排列・手動收錄','本次收藏','官方 PDF 與練習表','2026 年 9–12 月新聞與校園動態・手動更新至 12/29'][page])+'　'+rows.length+' 筆'
-$('m').innerHTML=rows.map(c=>'<article><small>'+c[2]+' ｜ '+c[3]+(c[1]?' · '+c[1]:' · 學習提示')+'</small><h3>'+c[0]+'</h3><p>'+(c[1]?'摘要｜':'實務建議｜')+c[4]+'</p>'+cite(c)+'<div class=row><button onclick="star('+cards.indexOf(c)+')">'+(fav.has(c)?'★ 已收藏':'☆ 收藏')+'</button></div></article>').join('')||'<p>目前沒有符合的資料。請試試較短的關鍵字或切換學制。</p>'
+$('discussion').hidden=!rows.some(c=>news.includes(c));$('m').innerHTML=rows.map(c=>'<article><small>'+c[2]+' ｜ '+c[3]+(c[1]?' · '+c[1]:' · 學習提示')+'</small><h3>'+c[0]+'</h3><p>'+(c[1]?'摘要｜':'實務建議｜')+c[4]+'</p>'+cite(c)+'<div class=row><button onclick="star('+cards.indexOf(c)+')">'+(fav.has(c)?'★ 已收藏':'☆ 收藏')+'</button></div></article>').join('')||'<p>目前沒有符合的資料。請試試較短的關鍵字或切換學制。</p>'
 $('notes').hidden=page!==4;$('download').hidden=page!==5
 }
 function star(i){let c=cards[i];if(fav.has(c))fav.delete(c);else fav.add(c);draw()}
@@ -138,6 +138,7 @@ article:hover{background:#f1faf5;border-color:#247260;box-shadow:0 0 0 2px #2472
 article:hover h3{color:#115948}
 }
 </style></html>
+
 
 
 
